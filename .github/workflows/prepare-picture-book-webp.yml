@@ -12,12 +12,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 4
       - name: Compress at original size and commit to the staging branch
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = '1150edb5882bc15aa21bb8982b45882ec7722dac'
+          git merge-base --is-ancestor '1150edb5882bc15aa21bb8982b45882ec7722dac' HEAD
           git switch --detach '1150edb5882bc15aa21bb8982b45882ec7722dac'
           python3 -m venv "$RUNNER_TEMP/webp-venv"
           "$RUNNER_TEMP/webp-venv/bin/pip" install 'Pillow==13.0.0'
@@ -53,7 +53,7 @@ jobs:
           moves={i[0]:i[0][:-4]+'.webp' for i in FILES}
           dirs={pathlib.PurePosixPath(k).parent for k in moves}
           for h,sha in HTML.items():
-           f=pathlib.Path(h);original=f.read_text();d=f.parent
+           f=pathlib.Path(h);original=f.read_bytes().decode('utf-8');d=f.parent
            def change(m):
             name=m[0]
             k=name[len('/doudou-parenting-comics/'):] if name.startswith('/doudou-parenting-comics/') else str(d/name)
