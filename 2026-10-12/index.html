@@ -20,7 +20,7 @@
 </head>
 <body>
   <main aria-label="逐页绘本阅读器">
-    <div class="stage"><img id="page" src="page-01.png" alt="绘本封面：最后一站亮起灯"></div>
+    <div class="stage"><img id="page" src="page-01.webp" alt="绘本封面：最后一站亮起灯"></div>
     <nav aria-label="翻页">
       <a href="../">书架</a>
       <button id="previous" type="button" disabled>上一页</button>
@@ -29,7 +29,7 @@
     </nav>
   </main>
   <script>
-    const pages = Array.from({ length: 10 }, (_, index) => `page-${String(index + 1).padStart(2, '0')}.png`);
+    const pages = Array.from({ length: 10 }, (_, index) => `page-${String(index + 1).padStart(2, '0')}.webp`);
     const image = document.getElementById('page');
     const previous = document.getElementById('previous');
     const next = document.getElementById('next');

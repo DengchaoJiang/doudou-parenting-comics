@@ -18,7 +18,7 @@
 </head>
 <body>
   <main>
-    <img id="page" src="page-01.png" alt="小獾的卷卷面。下午，阿沐和爸爸在厨房做面；他看着长长的面带，想起面包店橱窗里的螺旋面包。" width="1448" height="1086">
+    <img id="page" src="page-01.webp" alt="小獾的卷卷面。下午，阿沐和爸爸在厨房做面；他看着长长的面带，想起面包店橱窗里的螺旋面包。" width="1448" height="1086">
     <nav aria-label="翻页">
       <button id="prev" type="button" aria-label="上一页" disabled>←</button>
       <output id="count">1 / 11</output>
@@ -46,7 +46,7 @@
     const next = document.getElementById("next");
     function show(index) {
       current = Math.max(0, Math.min(prose.length - 1, index));
-      img.src = `page-${String(current + 1).padStart(2, "0")}.png`;
+      img.src = `page-${String(current + 1).padStart(2, "0")}.webp`;
       img.alt = prose[current];
       count.textContent = `${current + 1} / ${prose.length}`;
       prev.disabled = current === 0;

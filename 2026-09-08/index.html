@@ -17,13 +17,13 @@ output{min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
-<main aria-label="尺子走到头以后"><img id="page" src="page-01.png" alt="松米给红货车搭了一座纸板车库。车头进去了，车尾还在外面。"></main>
+<main aria-label="尺子走到头以后"><img id="page" src="page-01.webp" alt="松米给红货车搭了一座纸板车库。车头进去了，车尾还在外面。"></main>
 <nav aria-label="绘本翻页"><a href="../">绘本目录</a><button id="prev" type="button">上一页</button><output id="count" aria-live="polite">1 / 10</output><button id="next" type="button">下一页</button><button id="retry" type="button" hidden>图片未加载，重试</button></nav>
 <script>
 const texts=["松米给红货车搭了一座纸板车库。车头进去了，车尾还在外面。","“它的尾巴也想住进去！”松米拿来短尺子，要量一量货车。","尺子走到头了，车尾还没有到。松米举起它：“后面的怎么办？”","爸爸铺好一条纸，把车停在旁边。“先在车头这里画个起点。”","松米从起点摆好尺子，在尺尾点一点。一个蓝点，替尺子记住了走到哪里。","他把尺子往前挪，却留下了一条缝。爸爸轻轻指着：“这里还没有量到呢。”","松米把尺头退回来，紧紧接上蓝点。“不能跳过去，要从这里接着走！”","尺子又走了一段，终于追上了车尾。松米画下终点：“原来还能接着量！”","爸爸照着纸条，做好了长一点的车库。松米留出一点空地方，把货车推了进去。","这回，车头和车尾都住进去了。短尺子躺在门边，也完成了一趟长旅行。"];
 const page=document.getElementById('page'),prev=document.getElementById('prev'),next=document.getElementById('next'),count=document.getElementById('count'),retry=document.getElementById('retry');
 let current=0,busy=false,pending=0,serial=0;
-const source=n=>'page-'+String(n+1).padStart(2,'0')+'.png';
+const source=n=>'page-'+String(n+1).padStart(2,'0')+'.webp';
 function controls(){prev.disabled=busy||current===0;next.disabled=busy||current===9}
 function show(n){
  n=Math.max(0,Math.min(9,n));pending=n;const ticket=++serial;busy=true;retry.hidden=true;controls();
