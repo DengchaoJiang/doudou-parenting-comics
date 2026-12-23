@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>安全绘本《松球的长长旅途》</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#1a2429;color:#fff}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%} body{overflow:hidden;}
+main{height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px 12px calc(8vh + env(safe-area-inset-bottom))}
+.stage{display:flex;align-items:center;justify-content:center;flex:1;min-height:0;width:100%;overflow:hidden}
+img{display:block;width:100%;height:100%;object-fit:contain}
+nav{display:flex;align-items:center;justify-content:center;gap:22px;flex-shrink:0;min-height:48px}
+button{min-width:76px;min-height:44px;background:#30434d;border:1px solid #b9c9cc;border-radius:12px;color:#fff;font-size:19px;touch-action:manipulation}
+button:disabled{opacity:.35}output{min-width:70px;text-align:center;font-variant-numeric:tabular-nums}
+small{font-size:11px;text-align:center;color:#c7cdd0;flex-shrink:0}a{color:#c3e3ed} @media(max-height:520px){main{gap:4px;padding-top:5px}nav{min-height:40px}button{min-height:38px}}
+</style>
+</head>
+<body>
+<main><div class="stage"><img id="page" width="1350" height="1080" src="page-01.webp" alt="松球背起小背包。爸爸说，我们先坐火车，再去机场坐大飞机，中途还要换一架飞机。松球兴奋地拉住爸爸的手。"></div>
+<nav aria-label="翻页"><button id="prev" type="button" disabled>上一页</button><output id="count">1 / 10</output><button type="button" id="next">下一页</button></nav>
+<small><a href="../">返回绘本书架</a> · 安全资料：<a href="https://www.trafikverket.se/resa-och-trafik/trafiksakerhet/sakerhet-vid-jarnvag/">铁路安全</a>、<a href="https://www.swedavia.com/arlanda/travelling-with-children/">机场亲子出行</a>、<a href="https://www.faa.gov/travelers/fly_safe/safety_tips">航空安全</a></small>
+</main><script>
+const prose=["松球背起小背包。爸爸说，我们先坐火车，再去机场坐大飞机，中途还要换一架飞机。松球兴奋地拉住爸爸的手。","火车站人来人往。松球想靠近看火车，爸爸轻轻牵住他。他们站在安全线后面，等火车停稳才上车。","火车停稳，车门打开了。爸爸带着松球排队，先让别人下车，再小心跨过站台缝隙，走进车厢找座位。","火车开动了，窗外的树向后跑。松球坐在自己的座位上，看着风景。想上厕所时，他马上告诉爸爸。","到了机场，爸爸和松球把大箱子交给工作人员。人很多，松球没有乱跑，他牵着爸爸的手，一起走向安检。","安检时，小背包要暂时放进篮子。松球有点紧张，爸爸说，别怕，我们按工作人员的指引走，背包很快就回来了。","过了护照检查，松球来到候机厅。爸爸说，玩的时候别跑远，如果找不到爸爸，就停在安全的地方，请穿制服的工作人员帮忙。","飞机终于起飞了。松球和爸爸坐好，扣紧安全带。飞机轻轻摇晃，爸爸告诉他，安全带能让我们稳稳坐在椅子上。","飞了很久，松球有些累，耳朵也有点难受。他马上告诉爸爸。爸爸陪他喝水、吞咽，又让他靠在座椅上休息。","飞机落地后，他们等安全带灯熄灭才起身。爸爸牵着松球去休息，住一晚，第二天再坐下一架飞机。长长的旅途，一步一步走完。"];
+let current=0,touchX=null;
+const img=document.querySelector('#page'),count=document.querySelector('#count'),prev=document.querySelector('#prev'),next=document.querySelector('#next');
+function show(n){current=Math.max(0,Math.min(prose.length-1,n));img.src='page-'+String(current+1).padStart(2,'0')+'.webp';img.alt=prose[current];count.textContent=(current+1)+' / '+prose.length;prev.disabled=current===0;next.disabled=current===prose.length-1;}
+prev.onclick=()=>show(current-1);next.onclick=()=>show(current+1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(current-1);if(e.key==='ArrowRight')show(current+1)});
+img.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX},{passive:true});img.addEventListener('touchend',e=>{if(touchX===null)return;const d=e.changedTouches[0].clientX-touchX;if(Math.abs(d)>45)show(current+(d<0?1:-1));touchX=null},{passive:true})
+</script></body></html>
