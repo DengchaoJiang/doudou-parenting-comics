@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026-12-23 科普绘本《换个车头回家》</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#1a2429;color:#fff}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%} body{overflow:hidden;}
+main{height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px 12px calc(8vh + env(safe-area-inset-bottom))}
+.stage{display:flex;align-items:center;justify-content:center;flex:1;min-height:0;width:100%;overflow:hidden}
+img{display:block;width:100%;height:100%;object-fit:contain}
+nav{display:flex;align-items:center;justify-content:center;gap:22px;flex-shrink:0;min-height:48px}
+button{min-width:76px;min-height:44px;background:#30434d;border:1px solid #b9c9cc;border-radius:12px;color:#fff;font-size:19px;touch-action:manipulation}
+button:disabled{opacity:.35}output{min-width:70px;text-align:center;font-variant-numeric:tabular-nums}
+small{font-size:11px;text-align:center;color:#c7cdd0;flex-shrink:0}a{color:#c3e3ed} @media(max-height:520px){main{gap:4px;padding-top:5px}nav{min-height:40px}button{min-height:38px}}
+</style>
+</head>
+<body>
+<main><div class="stage"><img id="page" width="1350" height="1080" src="page-01.webp" alt="小青蛙蹦点牵着爸爸的手走到电车站，远远看见一辆蓝电车，兴奋地跳了起来。"></div>
+<nav aria-label="翻页"><button id="prev" type="button" disabled>上一页</button><output id="count">1 / 10</output><button type="button" id="next">下一页</button></nav>
+<small><a href="../">返回绘本书架</a> · 科学资料：<a href="https://press.siemens.com/global/en/feature/avenio-tram-commences-passenger-service-hague">西门子双向电车</a></small>
+</main><script>
+const prose=["小青蛙蹦点牵着爸爸的手走到电车站，远远看见一辆蓝电车，兴奋地跳了起来。","电车稳稳地停住了，蹦点却发现车头有一扇大窗，车尾竟然也有一样的大窗。","蹦点问爸爸，两个车头是不是都有人开车呀？爸爸指给他看，开车的司机在前面。","他们坐上电车，经过小桥和花店，一直来到终点站，前面的铁轨在这里结束了。","蹦点以为电车会像汽车一样转个大弯，可是这里没有转弯的路，他好奇极了。","司机关好前面的驾驶室，沿着车厢走到另一头，那里也有一套开车的设备。","爸爸说，这种电车的两头都能驾驶，司机换到另一边，就能让电车往反方向开。","等车门关好，电车沿着同一条轨道往回开了，刚才的车尾变成了新的车头。","蹦点看着窗外的小桥，终于明白了，电车不用转身，换一个车头就能开回去。","回到家，蹦点给纸盒电车的两头都画上车窗，玩起了开到终点再开回来的游戏。"];
+let current=0,touchX=null;
+const img=document.querySelector('#page'),count=document.querySelector('#count'),prev=document.querySelector('#prev'),next=document.querySelector('#next');
+function show(n){current=Math.max(0,Math.min(prose.length-1,n));img.src='page-'+String(current+1).padStart(2,'0')+'.webp';img.alt=prose[current];count.textContent=(current+1)+' / '+prose.length;prev.disabled=current===0;next.disabled=current===prose.length-1;}
+prev.onclick=()=>show(current-1);next.onclick=()=>show(current+1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(current-1);if(e.key==='ArrowRight')show(current+1)});
+img.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX},{passive:true});img.addEventListener('touchend',e=>{if(touchX===null)return;const d=e.changedTouches[0].clientX-touchX;if(Math.abs(d)>45)show(current+(d<0?1:-1));touchX=null},{passive:true})
+</script></body></html>
