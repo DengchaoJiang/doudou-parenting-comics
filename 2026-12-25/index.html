@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026-12-25 科普绘本《蓝箱子的旅行》</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#1a2429;color:#fff}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%} body{overflow:hidden;}
+main{height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px 12px calc(8vh + env(safe-area-inset-bottom))}
+.stage{display:flex;align-items:center;justify-content:center;flex:1;min-height:0;width:100%;overflow:hidden}
+img{display:block;width:100%;height:100%;object-fit:contain}
+nav{display:flex;align-items:center;justify-content:center;gap:22px;flex-shrink:0;min-height:48px}
+button{min-width:76px;min-height:44px;background:#30434d;border:1px solid #b9c9cc;border-radius:12px;color:#fff;font-size:19px;touch-action:manipulation}
+button:disabled{opacity:.35}output{min-width:70px;text-align:center;font-variant-numeric:tabular-nums}
+small{font-size:11px;text-align:center;color:#c7cdd0;flex-shrink:0}a{color:#c3e3ed} @media(max-height:520px){main{gap:4px;padding-top:5px}nav{min-height:40px}button{min-height:38px}}
+</style>
+</head>
+<body>
+<main><div class="stage"><img id="page" width="1350" height="1080" src="page-01.webp" alt="小浣熊圆圆和爸爸坐飞机到了新的地方。飞机停稳后，他们手牵手来到行李大厅。"></div>
+<nav aria-label="翻页"><button id="prev" type="button" disabled>上一页</button><output id="count">1 / 10</output><button type="button" id="next">下一页</button></nav>
+<small><a href="../">返回绘本书架</a> · 科学资料：<a href="https://www.torontopearson.com/en/whats-happening/stories/about-baggage">机场行李处理</a> · <a href="https://www.easa.europa.eu/en/light/topics/journey-suitcase">行李箱的旅程</a>（各机场设备有所不同）</small>
+</main><script>
+const prose=["小浣熊圆圆和爸爸坐飞机到了新的地方。飞机停稳后，他们手牵手来到行李大厅。","圆圆看见一条黑色的长带子绕着大厅转圈，可他们系着橙色丝带的蓝箱子还没来。","圆圆指着墙上的洞口问，箱子是不是从这里钻出来的？爸爸给他讲起箱子的旅行。","飞机肚子里的箱子不会自己跑。穿反光衣的叔叔先把箱子卸到行李小车上。","小车载着许多箱子，一同驶向行李大厅后面。圆圆的蓝箱子在车上轻轻摇晃。","到了里面，工作人员把箱子送上传送带。带子往前走，箱子也跟着往前。","长带子把箱子送向指定的出口。蓝箱子转过一个弯，离圆圆越来越近了。","外面的转盘绕着圈。爸爸说，箱子要是经过了我们，就等它再绕回来，不急着伸手够。","忽然，蓝箱子带着橙色丝带钻了出来！圆圆拍起手，爸爸赶紧走到转盘旁拿箱子。","圆圆牵着爸爸的手走出大厅。他回头笑了，原来蓝箱子坐过小车，还乘过传送带呢！"];
+let current=0,touchX=null;
+const img=document.querySelector('#page'),count=document.querySelector('#count'),prev=document.querySelector('#prev'),next=document.querySelector('#next');
+function show(n){current=Math.max(0,Math.min(prose.length-1,n));img.src='page-'+String(current+1).padStart(2,'0')+'.webp';img.alt=prose[current];count.textContent=(current+1)+' / '+prose.length;prev.disabled=current===0;next.disabled=current===prose.length-1;}
+prev.onclick=()=>show(current-1);next.onclick=()=>show(current+1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(current-1);if(e.key==='ArrowRight')show(current+1)});
+img.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX},{passive:true});img.addEventListener('touchend',e=>{if(touchX===null)return;const d=e.changedTouches[0].clientX-touchX;if(Math.abs(d)>45)show(current+(d<0?1:-1));touchX=null},{passive:true})
+</script></body></html>
