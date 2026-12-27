@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026-12-27 科普绘本《一粒小麦变成包子》</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#1a2429;color:#fff}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%} body{overflow:hidden;}
+main{height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px 12px calc(8vh + env(safe-area-inset-bottom))}
+.stage{display:flex;align-items:center;justify-content:center;flex:1;min-height:0;width:100%;overflow:hidden}
+img{display:block;width:100%;height:100%;object-fit:contain}
+nav{display:flex;align-items:center;justify-content:center;gap:22px;flex-shrink:0;min-height:48px}
+button{min-width:76px;min-height:44px;background:#30434d;border:1px solid #b9c9cc;border-radius:12px;color:#fff;font-size:19px;touch-action:manipulation}
+button:disabled{opacity:.35}output{min-width:70px;text-align:center;font-variant-numeric:tabular-nums}
+small{font-size:11px;text-align:center;color:#c7cdd0;flex-shrink:0}a{color:#c3e3ed} @media(max-height:520px){main{gap:4px;padding-top:5px}nav{min-height:40px}button{min-height:38px}}
+</style>
+</head>
+<body>
+<main><div class="stage"><img id="page" width="1350" height="1080" src="page-01.webp" alt="小狐狸谷谷咬了一口热乎乎的包子，忽然瞪大眼睛：爸爸，包子皮是从树上长出来的吗？爸爸笑着摇了摇头。"></div>
+<nav aria-label="翻页"><button id="prev" type="button" disabled>上一页</button><output id="count">1 / 10</output><button type="button" id="next">下一页</button></nav>
+<small><a href="../">返回绘本书架</a> · 科学资料：<a href="https://www.ars.usda.gov/plains-area/gfnd/gfhnrc/docs/news-articles/2013/wheat-the-whole-grain-story">美国农业部：小麦与面粉</a> · <a href="https://www.fao.org/4/y4011e/y4011e0w.htm">FAO：小麦食品与发酵</a></small>
+</main><script>
+const prose=["小狐狸谷谷咬了一口热乎乎的包子，忽然瞪大眼睛：爸爸，包子皮是从树上长出来的吗？爸爸笑着摇了摇头。","爸爸带谷谷来到田边。金黄的麦穗低着头，风一吹就沙沙响。谷谷发现每个麦穗里都藏着许多硬硬的小麦粒。","农夫把成熟的小麦收了回来，分开麦粒和麦秆。谷谷捧起一把麦粒，怎么也看不出它们和白白的包子有什么关系。","磨坊里，麦粒经过机器的研磨和筛分，变成细细的面粉。谷谷看着雪白的粉落进袋子，惊得嘴巴张成一个圆圈。","回到厨房，爸爸把面粉倒进大碗，加水和酵母。谷谷拿着木勺搅啊搅，干干的面粉渐渐变成一团黏黏的面团。","谷谷把面团揉得光溜溜，爸爸盖好碗等它发酵。酵母产生的小气泡留在面团里，面团慢慢鼓成了一座小山。","谷谷轻轻按了按发好的面团。爸爸切出小块，擀成圆圆的包子皮。谷谷把馅放进去，捏起一个歪歪的小褶子。","一笼胖胖的包子准备好了。爸爸把它们放进蒸锅，谷谷站在安全的地方等。热蒸汽把包子皮和馅都蒸熟了。","爸爸关火，等包子凉一点才递给谷谷。谷谷掰开包子，看见里面有许多小孔，原来那些小气泡让包子变得松软。","谷谷一口咬下去，香得眯起了眼睛。他终于明白了，包子不是长在树上的，小小的麦粒经过好多步才变成美味。"];
+let current=0,touchX=null;
+const img=document.querySelector('#page'),count=document.querySelector('#count'),prev=document.querySelector('#prev'),next=document.querySelector('#next');
+function show(n){current=Math.max(0,Math.min(prose.length-1,n));img.src='page-'+String(current+1).padStart(2,'0')+'.webp';img.alt=prose[current];count.textContent=(current+1)+' / '+prose.length;prev.disabled=current===0;next.disabled=current===prose.length-1;}
+prev.onclick=()=>show(current-1);next.onclick=()=>show(current+1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(current-1);if(e.key==='ArrowRight')show(current+1)});
+img.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX},{passive:true});img.addEventListener('touchend',e=>{if(touchX===null)return;const d=e.changedTouches[0].clientX-touchX;if(Math.abs(d)>45)show(current+(d<0?1:-1));touchX=null},{passive:true})
+</script></body></html>
