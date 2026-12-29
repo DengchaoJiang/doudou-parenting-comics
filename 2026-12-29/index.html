@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026-12-29 科普绘本《路口里的轮流游戏》</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#1a2429;color:#fff}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%} body{overflow:hidden;}
+main{height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px 12px calc(8vh + env(safe-area-inset-bottom))}
+.stage{display:flex;align-items:center;justify-content:center;flex:1;min-height:0;width:100%;overflow:hidden}
+img{display:block;width:100%;height:100%;object-fit:contain}
+nav{display:flex;align-items:center;justify-content:center;gap:22px;flex-shrink:0;min-height:48px}
+button{min-width:76px;min-height:44px;background:#30434d;border:1px solid #b9c9cc;border-radius:12px;color:#fff;font-size:19px;touch-action:manipulation}
+button:disabled{opacity:.35}output{min-width:70px;text-align:center;font-variant-numeric:tabular-nums}
+small{font-size:11px;text-align:center;color:#c7cdd0;flex-shrink:0}a{color:#c3e3ed} @media(max-height:520px){main{gap:4px;padding-top:5px}nav{min-height:40px}button{min-height:38px}}
+</style>
+</head>
+<body>
+<main><div class="stage"><img id="page" width="1350" height="1080" src="page-01.webp" alt="小青蛙圆圆和爸爸去公园，路上遇到一个十字路口。圆圆看见汽车灯亮着绿光，行人的小红人却亮着。"></div>
+<nav aria-label="翻页"><button id="prev" type="button" disabled>上一页</button><output id="count">1 / 10</output><button type="button" id="next">下一页</button></nav>
+<small><a href="../">返回绘本书架</a> · 科学资料：<a href="https://www.samr.gov.cn/zljds/zcfg/art/2023/art_5c212e15369443b3b2bea4e17a1c565b.html">道路交通安全法实施条例第38–39条</a> · <a href="https://www.nhtsa.gov/road-safety/pedestrian-safety">NHTSA 行人安全</a></small>
+</main><script>
+const prose=["小青蛙圆圆和爸爸去公园，路上遇到一个十字路口。圆圆看见汽车灯亮着绿光，行人的小红人却亮着。","圆圆觉得真奇怪，为什么汽车可以走，我们却要等呢？爸爸指指斑马线，那里正有一队汽车经过。","爸爸说，如果大家同时走，路口就容易挤在一起。汽车和行人的灯互相配合，让大家分批通过。","行人的绿灯终于亮了，圆圆刚想迈步，爸爸牵住他的手。他们先看左右，确认来车已经停稳。","走到斑马线上，圆圆发现绿灯旁的数字越来越小。爸爸说，那是剩余时间的提示，不是比赛的口令。","信号灯变了，圆圆有一点着急。爸爸牵紧他的手，观察来车，稳稳地走到了对面的安全人行道上。","到了公园的长椅旁，圆圆用树枝摆出小路，又拿来两个大松果当汽车，想做一个自己的小路口。","起初圆圆让两个松果同时往前走，它们在路口碰到了一起。圆圆停下来想了想，说应该轮流走呀。","圆圆用两片叶子当信号灯，一片摆在路边时另一边等着。两个松果轮流经过，小路口一下变顺畅了。","回家的路口，圆圆又看到了闪亮的小人灯。他主动停在路边，伸手牵住爸爸，等爸爸确认安全再走。"];
+let current=0,touchX=null;
+const img=document.querySelector('#page'),count=document.querySelector('#count'),prev=document.querySelector('#prev'),next=document.querySelector('#next');
+function show(n){current=Math.max(0,Math.min(prose.length-1,n));img.src='page-'+String(current+1).padStart(2,'0')+'.webp';img.alt=prose[current];count.textContent=(current+1)+' / '+prose.length;prev.disabled=current===0;next.disabled=current===prose.length-1;}
+prev.onclick=()=>show(current-1);next.onclick=()=>show(current+1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(current-1);if(e.key==='ArrowRight')show(current+1)});
+img.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX},{passive:true});img.addEventListener('touchend',e=>{if(touchX===null)return;const d=e.changedTouches[0].clientX-touchX;if(Math.abs(d)>45)show(current+(d<0?1:-1));touchX=null},{passive:true})
+</script></body></html>
