@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026-12-31 科普绘本《草莓的奇妙形状》</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#1a2429;color:#fff}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%} body{overflow:hidden;}
+main{height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px 12px calc(8vh + env(safe-area-inset-bottom))}
+.stage{display:flex;align-items:center;justify-content:center;flex:1;min-height:0;width:100%;overflow:hidden}
+img{display:block;width:100%;height:100%;object-fit:contain}
+nav{display:flex;align-items:center;justify-content:center;gap:22px;flex-shrink:0;min-height:48px}
+button{min-width:76px;min-height:44px;background:#30434d;border:1px solid #b9c9cc;border-radius:12px;color:#fff;font-size:19px;touch-action:manipulation}
+button:disabled{opacity:.35}output{min-width:70px;text-align:center;font-variant-numeric:tabular-nums}
+small{font-size:11px;text-align:center;color:#c7cdd0;flex-shrink:0}a{color:#c3e3ed} @media(max-height:520px){main{gap:4px;padding-top:5px}nav{min-height:40px}button{min-height:38px}}
+</style>
+</head>
+<body>
+<main><div class="stage"><img id="page" width="1350" height="1080" src="page-01.webp" alt="小鸭子米粒跟爸爸来到草莓园。叶子底下藏着许多红草莓，米粒提起小篮子兴奋地寻找。"></div>
+<nav aria-label="翻页"><button id="prev" type="button" disabled>上一页</button><output id="count">1 / 10</output><button type="button" id="next">下一页</button></nav>
+<small><a href="../">返回绘本书架</a> · 科学资料：<a href="https://extension.umn.edu/agriculture/specialty-crops/commercial-fruit-production/strawberry-farming/small-or-misshapen-strawberries">明尼苏达大学：草莓形状</a> · <a href="https://ucanr.edu/blog/strawberries-and-caneberries/article/growth-strawberry-fruit-related-flower-ovule-number-and">加州大学：草莓果实发育</a></small>
+</main><script>
+const prose=["小鸭子米粒跟爸爸来到草莓园。叶子底下藏着许多红草莓，米粒提起小篮子兴奋地寻找。","米粒发现一颗扁扁的草莓，像个小扇子。他问爸爸，为什么旁边的草莓却长得圆圆的呢？","爸爸蹲下来，指着一朵白花说，草莓都是从花变来的。米粒凑近了花朵，想找出它的秘密。","一只小蜜蜂落在花上，身上沾着细细的花粉。它在花心转来转去，把花粉送到许多小小的地方。","爸爸告诉米粒，花心有许多小小的部分。它们成功接受花粉后，就能慢慢长成草莓表面的小点。","米粒顺着叶子找到了小青果。那些正在长大的小点，还会帮助旁边的果肉一点一点鼓起来。","米粒明白了，如果有些地方没能长大，旁边的果肉也可能长得少一些，草莓就会出现奇怪的形状。","爸爸笑着说，草莓的形状还有别的原因呢。米粒决定先不猜是哪一种原因，而是仔细看看它们。","米粒选了两颗完好的成熟草莓，一颗扁扁的，一颗圆圆的。他把它们轻轻放进篮子里带回家。","回到家，爸爸洗好了草莓。米粒尝了一口，开心地说，原来长得不一样的草莓，也可以一样好吃呀！"];
+let current=0,touchX=null;
+const img=document.querySelector('#page'),count=document.querySelector('#count'),prev=document.querySelector('#prev'),next=document.querySelector('#next');
+function show(n){current=Math.max(0,Math.min(prose.length-1,n));img.src='page-'+String(current+1).padStart(2,'0')+'.webp';img.alt=prose[current];count.textContent=(current+1)+' / '+prose.length;prev.disabled=current===0;next.disabled=current===prose.length-1;}
+prev.onclick=()=>show(current-1);next.onclick=()=>show(current+1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(current-1);if(e.key==='ArrowRight')show(current+1)});
+img.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX},{passive:true});img.addEventListener('touchend',e=>{if(touchX===null)return;const d=e.changedTouches[0].clientX-touchX;if(Math.abs(d)>45)show(current+(d<0?1:-1));touchX=null},{passive:true})
+</script></body></html>
