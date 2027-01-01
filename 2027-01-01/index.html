@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027-01-01 科普绘本《团芽的转动纸花》</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#1a2429;color:#fff}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%} body{overflow:hidden;}
+main{height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px 12px calc(8vh + env(safe-area-inset-bottom))}
+.stage{display:flex;align-items:center;justify-content:center;flex:1;min-height:0;width:100%;overflow:hidden}
+img{display:block;width:100%;height:100%;object-fit:contain}
+nav{display:flex;align-items:center;justify-content:center;gap:22px;flex-shrink:0;min-height:48px}
+button{min-width:76px;min-height:44px;background:#30434d;border:1px solid #b9c9cc;border-radius:12px;color:#fff;font-size:19px;touch-action:manipulation}
+button:disabled{opacity:.35}output{min-width:70px;text-align:center;font-variant-numeric:tabular-nums}
+small{font-size:11px;text-align:center;color:#c7cdd0;flex-shrink:0}a{color:#c3e3ed} @media(max-height:520px){main{gap:4px;padding-top:5px}nav{min-height:40px}button{min-height:38px}}
+</style>
+</head>
+<body>
+<main><div class="stage"><img id="page" width="1350" height="1080" src="page-01.webp" alt="小刺猬团芽抱来一只木头小转盘，想让转盘上的纸花跳舞，可是转盘离摇把太远了。"></div>
+<nav aria-label="翻页"><button id="prev" type="button" disabled>上一页</button><output id="count">1 / 10</output><button type="button" id="next">下一页</button></nav>
+<small><a href="../">返回绘本书架</a> · 科学资料：<a href="https://www.teachengineering.org/activities/nyu_getingear_activity1">纽约大学工程教育：齿轮传动</a></small>
+</main><script>
+const prose=["小刺猬团芽抱来一只木头小转盘，想让转盘上的纸花跳舞，可是转盘离摇把太远了。","爸爸拿来两个大齿轮。团芽摸着圆圆的轮子说，这些小牙齿难道也会帮忙吗？","团芽先把红齿轮和黄齿轮分开放好。他转动红轮，黄轮静静地待在原地，一动不动。","团芽停下手，把黄轮挪近一点，让两只轮子的牙齿扣在一起，再慢慢摇起红轮。","咔嗒咔嗒，红轮转起来，黄轮也跟着转起来啦！团芽发现它们朝着相反的方向转。","可是纸花还在更远的地方呢。团芽找来第三只蓝齿轮，把它放在黄轮的另一侧。","三只齿轮的牙齿紧紧相扣。团芽摇动红轮，黄轮推着蓝轮，三个轮子一起转了起来。","团芽盯着轮上的小点看了又看，红轮和蓝轮朝同一个方向转，只有黄轮朝另一边转。","爸爸把纸花装到蓝轮的轴上，团芽只摇红轮的手柄，远处的纸花便轻轻地旋转起来。","团芽笑着放慢摇把，纸花也慢下来。他终于懂了，齿轮的牙齿能把转动一轮轮传过去。"];
+let current=0,touchX=null;
+const img=document.querySelector('#page'),count=document.querySelector('#count'),prev=document.querySelector('#prev'),next=document.querySelector('#next');
+function show(n){current=Math.max(0,Math.min(prose.length-1,n));img.src='page-'+String(current+1).padStart(2,'0')+'.webp';img.alt=prose[current];count.textContent=(current+1)+' / '+prose.length;prev.disabled=current===0;next.disabled=current===prose.length-1;}
+prev.onclick=()=>show(current-1);next.onclick=()=>show(current+1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(current-1);if(e.key==='ArrowRight')show(current+1)});
+img.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX},{passive:true});img.addEventListener('touchend',e=>{if(touchX===null)return;const d=e.changedTouches[0].clientX-touchX;if(Math.abs(d)>45)show(current+(d<0?1:-1));touchX=null},{passive:true})
+</script></body></html>
